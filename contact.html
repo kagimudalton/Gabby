@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact – NaCRRI Uganda</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    /* ---- Design Tokens ---- */
+    :root {
+      --clr-soil:   #2d4a1e;
+      --clr-leaf:   #4a7c3f;
+      --clr-sprout: #78b951;
+      --clr-earth:  #c8a96e;
+      --clr-cream:  #f9f5ef;
+      --clr-white:  #ffffff;
+      --clr-ink:    #1a1a1a;
+      --clr-muted:  #6b7280;
+
+      --ff-heading: 'Playfair Display', Georgia, serif;
+      --ff-body:    'DM Sans', system-ui, sans-serif;
+
+      --radius-sm:   6px;
+      --radius-md:   12px;
+      --radius-lg:   24px;
+      --radius-pill: 100px;
+
+      --shadow-soft: 0 4px 24px rgba(0,0,0,0.08);
+      --shadow-card: 0 8px 40px rgba(45,74,30,0.12);
+      --transition:  0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--ff-body); background: var(--clr-cream); color: var(--clr-ink); line-height: 1.6; }
+    img  { max-width: 100%; height: auto; display: block; }
+    a    { text-decoration: none; color: inherit; }
+
+    /* ---- Navbar ---- */
+    .navbar {
+      position: sticky; top: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1rem 2rem;
+      background: rgba(249, 245, 239, 0.85);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(45,74,30,0.1);
+      box-shadow: var(--shadow-soft);
+    }
+    .navbar__brand { display: flex; align-items: center; gap: 0.75rem; }
+    .navbar__icon  { width:40px; height:40px; background:var(--clr-soil); border-radius:var(--radius-sm); display:grid; place-items:center; font-size:1.25rem; }
+    .navbar__name  { font-family:var(--ff-heading); font-size:1.25rem; color:var(--clr-soil); font-weight:700; }
+    .navbar__links { display:flex; align-items:center; gap:0.5rem; list-style:none; }
+    .navbar__links a {
+      display:inline-block; padding:0.5rem 1.1rem;
+      border-radius:var(--radius-pill);
+      font-size:0.9rem; font-weight:500; color:var(--clr-soil);
+      transition: background var(--transition), color var(--transition);
+      -webkit-tap-highlight-color: transparent;
+      user-select: none; -webkit-user-select: none;
+    }
+    .navbar__links a:hover, .navbar__links a.active { background:var(--clr-soil); color:var(--clr-white); }
+
+    /* ---- PAGE HERO ---- */
+    .page-hero {
+      background: linear-gradient(135deg, var(--clr-soil) 0%, var(--clr-leaf) 100%);
+      color: var(--clr-white);
+      padding: 5rem 5vw 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .page-hero::after {
+      content: '';
+      position: absolute; bottom: -2px; left: 0; right: 0;
+      height: 60px;
+      background: var(--clr-cream);
+      clip-path: ellipse(55% 100% at 50% 100%);
+    }
+    .page-hero__tag {
+      display: inline-block;
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.3);
+      border-radius: var(--radius-pill);
+      padding: 0.35rem 1rem;
+      font-size: 0.8rem; font-weight: 600;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      margin-bottom: 1.25rem;
+      animation: fadeSlideUp 0.6s ease both;
+    }
+    .page-hero__title {
+      font-family: var(--ff-heading);
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      font-weight: 900; line-height: 1.1;
+      animation: fadeSlideUp 0.6s 0.1s ease both;
+    }
+    .page-hero__title em { color: var(--clr-earth); font-style: normal; }
+    .page-hero__sub {
+      margin-top: 1rem;
+      font-size: 1.05rem;
+      color: rgba(255,255,255,0.75);
+      max-width: 45ch;
+      animation: fadeSlideUp 0.6s 0.2s ease both;
+    }
+
+    /* ---- CONTACT LAYOUT ---- */
+    .contact-wrapper {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 3rem;
+      padding: 5rem 5vw;
+      align-items: start;
+    }
+
+    /* ---- CONTACT INFO CARDS ---- */
+    .info-group {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .info-group__title {
+      font-family: var(--ff-heading);
+      font-size: 1.6rem;
+      color: var(--clr-soil);
+      margin-bottom: 0.25rem;
+    }
+
+    .info-group__subtitle {
+      color: var(--clr-muted);
+      font-size: 0.95rem;
+      margin-bottom: 1rem;
+      line-height: 1.6;
+    }
+
+    .contact-card {
+      background: var(--clr-white);
+      border: 1px solid rgba(45,74,30,0.08);
+      border-radius: var(--radius-md);
+      padding: 1.5rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      transition: transform var(--transition), box-shadow var(--transition);
+      animation: fadeSlideUp 0.6s ease both;
+    }
+
+    .contact-card:nth-child(2) { animation-delay: 0.1s; }
+    .contact-card:nth-child(3) { animation-delay: 0.2s; }
+    .contact-card:nth-child(4) { animation-delay: 0.3s; }
+
+    .contact-card:hover {
+      transform: translateX(4px);
+      box-shadow: var(--shadow-card);
+    }
+
+    .contact-card__icon {
+      width: 48px; height: 48px;
+      background: rgba(45,74,30,0.08);
+      border-radius: var(--radius-sm);
+      display: grid; place-items: center;
+      font-size: 1.4rem;
+      flex-shrink: 0;
+    }
+
+    .contact-card__label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--clr-leaf);
+      margin-bottom: 0.25rem;
+    }
+
+    .contact-card__name {
+      font-family: var(--ff-heading);
+      font-size: 1rem;
+      color: var(--clr-soil);
+      margin-bottom: 0.4rem;
+    }
+
+    .contact-card__detail {
+      font-size: 0.85rem;
+      color: var(--clr-muted);
+      line-height: 1.7;
+    }
+
+    .contact-card__detail a {
+      color: var(--clr-leaf);
+      font-weight: 500;
+      transition: color var(--transition);
+    }
+
+    .contact-card__detail a:hover { color: var(--clr-soil); }
+
+    /* ---- CONTACT FORM ---- */
+    /* 
+      Modern standard: <form> with proper labels,
+      accessible inputs, and validation feedback 
+    */
+    .form-card {
+      background: var(--clr-white);
+      border-radius: var(--radius-lg);
+      padding: 2.5rem;
+      box-shadow: var(--shadow-card);
+      animation: fadeSlideUp 0.6s 0.15s ease both;
+    }
+
+    .form-card__title {
+      font-family: var(--ff-heading);
+      font-size: 1.5rem;
+      color: var(--clr-soil);
+      margin-bottom: 0.5rem;
+    }
+
+    .form-card__subtitle {
+      color: var(--clr-muted);
+      font-size: 0.9rem;
+      margin-bottom: 2rem;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .form-field--full {
+      grid-column: 1 / -1;  /* span full width */
+    }
+
+    /* Semantic: <label> always paired with an <input> */
+    label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--clr-soil);
+      letter-spacing: 0.03em;
+    }
+
+    /* Modern input styling: no outline, custom focus ring */
+    input,
+    select,
+    textarea {
+      font-family: var(--ff-body);
+      font-size: 0.95rem;
+      color: var(--clr-ink);
+      background: var(--clr-cream);
+      border: 1.5px solid rgba(45,74,30,0.15);
+      border-radius: var(--radius-sm);
+      padding: 0.75rem 1rem;
+      width: 100%;
+      transition: border-color var(--transition), box-shadow var(--transition);
+      outline: none;
+      resize: vertical;
+    }
+
+    /* Accessible focus state — keyboard users can see where they are */
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--clr-leaf);
+      box-shadow: 0 0 0 3px rgba(74,124,63,0.15);
+    }
+
+    ::placeholder { color: var(--clr-muted); opacity: 0.7; }
+
+    /* ---- Glow CTA button ---- */
+    @property --angle {
+      syntax: '<angle>';
+      initial-value: 0deg;
+      inherits: false;
+    }
+    @keyframes rotateBorder { to { --angle: 360deg; } }
+
+    .btn {
+      -webkit-tap-highlight-color: transparent;
+      tap-highlight-color: transparent;
+      user-select: none; -webkit-user-select: none;
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.9rem 2rem;
+      border-radius: var(--radius-pill);
+      font-family: var(--ff-body);
+      font-size: 0.95rem; font-weight: 600;
+      cursor: pointer; border: none; outline: none;
+      width: 100%; justify-content: center;
+      margin-top: 1.25rem;
+      position: relative; z-index: 0; overflow: hidden;
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+    .btn::before {
+      content: ''; position: absolute; inset: -3px;
+      border-radius: inherit; z-index: -1; opacity: 0;
+      transition: opacity 0.3s ease;
+      background: conic-gradient(from var(--angle,0deg),#78b951,#c8a96e,#4a7c3f,#f0e68c,#78b951);
+      animation: rotateBorder 2s linear infinite paused;
+    }
+    .btn::after {
+      content: ''; position: absolute; inset: -6px;
+      border-radius: inherit; z-index: -2; opacity: 0;
+      transition: opacity 0.3s ease;
+      background: conic-gradient(from var(--angle,0deg),#78b951,#c8a96e,#4a7c3f,#f0e68c,#78b951);
+      filter: blur(10px);
+      animation: rotateBorder 2s linear infinite paused;
+    }
+    .btn:hover::before,.btn:active::before,.btn:focus-visible::before { opacity:1; animation-play-state:running; }
+    .btn:hover::after,.btn:active::after,.btn:focus-visible::after   { opacity:0.6; animation-play-state:running; }
+    .btn:active { transform: scale(0.96); }
+
+    .btn--primary {
+      background: var(--clr-soil);
+      color: var(--clr-white);
+    }
+
+    .btn--primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(45,74,30,0.35);
+    }
+
+    /* Form success state (shown via JS) */
+    .form-success {
+      display: none;
+      text-align: center;
+      padding: 2rem;
+    }
+
+    .form-success.visible { display: block; }
+
+    .form-success__icon { font-size: 3.5rem; margin-bottom: 1rem; }
+
+    .form-success__title {
+      font-family: var(--ff-heading);
+      font-size: 1.4rem;
+      color: var(--clr-soil);
+      margin-bottom: 0.5rem;
+    }
+
+    .form-success__text { color: var(--clr-muted); }
+
+    /* ---- LOCATION BAND ---- */
+    .location-band {
+      background: var(--clr-soil);
+      color: var(--clr-white);
+      padding: 3rem 5vw;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 2rem;
+      text-align: center;
+    }
+
+    .loc-item__icon { font-size: 2rem; margin-bottom: 0.5rem; }
+    .loc-item__label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; color: rgba(255,255,255,0.5); margin-bottom: 0.3rem; }
+    .loc-item__value { font-family: var(--ff-heading); font-size: 1.1rem; color: var(--clr-earth); }
+
+    /* ---- FOOTER ---- */
+    footer {
+      background: var(--clr-ink); color: rgba(255,255,255,0.6);
+      padding: 2.5rem 5vw;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;
+    }
+    footer .footer__brand { font-family: var(--ff-heading); color: var(--clr-white); font-size: 1.1rem; }
+    footer .footer__links { display: flex; gap: 1.5rem; list-style: none; }
+    footer .footer__links a { color: rgba(255,255,255,0.6); font-size: 0.85rem; transition: color var(--transition); }
+    footer .footer__links a:hover { color: var(--clr-earth); }
+
+    /* ---- ANIMATIONS ---- */
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ---- RESPONSIVE ---- */
+    @media (max-width: 900px) {
+      .contact-wrapper { grid-template-columns: 1fr; }
+      .form-grid { grid-template-columns: 1fr; }
+      .form-field--full { grid-column: auto; }
+    }
+
+    @media (max-width: 768px) {
+      .navbar { padding: 1rem; }
+      .navbar__links a { padding: 0.4rem 0.75rem; font-size: 0.8rem; }
+      footer { flex-direction: column; text-align: center; }
+    }
+
+    /* ---- BUTTON ARROW ---- */
+    .btn__arrow { display:inline-flex;align-items:center;overflow:hidden;width:18px;position:relative; }
+    .btn__arrow svg { transition:transform .35s cubic-bezier(.4,0,.2,1);flex-shrink:0; }
+    .btn:hover .btn__arrow svg,.btn:active .btn__arrow svg { transform:translateX(110%); }
+    .btn__arrow::after {
+      content:'';position:absolute;left:-100%;top:0;width:18px;height:18px;
+      background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E");
+      background-repeat:no-repeat;background-size:contain;
+      transition:left .35s cubic-bezier(.4,0,.2,1);
+    }
+    .btn:hover .btn__arrow::after,.btn:active .btn__arrow::after { left:0; }
+
+    /* ---- SCROLL REVEAL ---- */
+    .reveal { opacity:0;transform:translateY(32px);transition:opacity .7s ease,transform .7s ease; }
+    .reveal.revealed { opacity:1;transform:translateY(0); }
+    .reveal-left { opacity:0;transform:translateX(-40px);transition:opacity .7s ease,transform .7s ease; }
+    .reveal-left.revealed { opacity:1;transform:translateX(0); }
+    .reveal-right { opacity:0;transform:translateX(40px);transition:opacity .7s ease,transform .7s ease; }
+    .reveal-right.revealed { opacity:1;transform:translateX(0); }
+
+  </style>
+</head>
+<body>
+
+  <header>
+    <nav class="navbar" aria-label="Main navigation">
+      <div class="navbar__brand">
+        <div class="navbar__icon" aria-hidden="true">🌿</div>
+        <span class="navbar__name">NaCRRI</span>
+      </div>
+      <ul class="navbar__links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html" class="active" aria-current="page">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- PAGE HERO -->
+    <div class="page-hero" role="banner">
+      <p class="page-hero__tag">Get In Touch</p>
+      <h1 class="page-hero__title">Contact <em>NaCRRI</em></h1>
+      <p class="page-hero__sub">
+        Have a question about our research? Want to collaborate? We'd love to hear from you.
+      </p>
+    </div>
+
+    <!-- MAIN CONTACT LAYOUT -->
+    <section class="contact-wrapper" aria-labelledby="contact-heading">
+      <h2 id="contact-heading" class="sr-only">Contact Information</h2>
+
+      <!-- LEFT: Contact info cards -->
+      <div class="info-group reveal-left">
+        <div>
+          <h2 class="info-group__title">Reach our team</h2>
+          <p class="info-group__subtitle">
+            Our team at NaCRRI is ready to assist with research inquiries,
+            partnerships, and general information about our programmes.
+          </p>
+        </div>
+
+        <!-- Contact card: each piece of info in a card -->
+        <div class="contact-card">
+          <div class="contact-card__icon">👤</div>
+          <div>
+            <p class="contact-card__label">Director</p>
+            <h3 class="contact-card__name">Gabriellah Akurut</h3>
+            <div class="contact-card__detail">
+              Director, NaCRRI Namulonge
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-card">
+          <div class="contact-card__icon">📞</div>
+          <div>
+            <p class="contact-card__label">Phone</p>
+            <div class="contact-card__detail">
+              <!-- tel: links make phone numbers tappable on mobile -->
+              <a href="tel:+256782761844">+256 782 761 844</a><br>
+              <a href="tel:+256752761844">+256 752 761 844</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-card">
+          <div class="contact-card__icon">✉️</div>
+          <div>
+            <p class="contact-card__label">Email</p>
+            <div class="contact-card__detail">
+              <!-- mailto: links open the user's email app -->
+              <a href="mailto:gabriellah@nacrri.go.ug">gabriellah@nacrri.go.ug</a><br>
+              <a href="mailto:director@nacrri.go.ug">director@nacrri.go.ug</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-card">
+          <div class="contact-card__icon">📍</div>
+          <div>
+            <p class="contact-card__label">Location</p>
+            <div class="contact-card__detail">
+              Namulonge Branch — Central Uganda<br>
+              Headquarters — Entebbe, Uganda
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: Contact Form -->
+      <!-- 
+        Modern form best practices:
+        - novalidate lets us control validation with JS
+        - All inputs have matching <label for="id">
+        - autocomplete attributes help browsers fill fields
+        - type="email" and type="tel" trigger correct mobile keyboards
+      -->
+      <div class="form-card reveal-right">
+
+        <div id="form-content">
+          <h2 class="form-card__title">Send us a message</h2>
+          <p class="form-card__subtitle">We'll get back to you within 2 business days.</p>
+
+          <form id="contactForm" novalidate>
+            <div class="form-grid">
+
+              <div class="form-field">
+                <label for="fname">First Name</label>
+                <input
+                  type="text"
+                  id="fname"
+                  name="firstName"
+                  placeholder="Your first name"
+                  autocomplete="given-name"
+                  required
+                />
+              </div>
+
+              <div class="form-field">
+                <label for="lname">Last Name</label>
+                <input
+                  type="text"
+                  id="lname"
+                  name="lastName"
+                  placeholder="Your last name"
+                  autocomplete="family-name"
+                  required
+                />
+              </div>
+
+              <div class="form-field form-field--full">
+                <label for="email">Email Address</label>
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  placeholder="you@example.com"
+                  autocomplete="email"
+                  required
+                />
+              </div>
+
+              <div class="form-field form-field--full">
+                <label for="topic">Topic</label>
+                <select id="topic" name="topic">
+                  <option value="">Select a topic…</option>
+                  <option value="research">Research Inquiry</option>
+                  <option value="partnership">Partnership / Collaboration</option>
+                  <option value="visit">Visiting NaCRRI</option>
+                  <option value="media">Media Enquiry</option>
+                  <option value="other">Other</option>
+                </select>
+              </div>
+
+              <div class="form-field form-field--full">
+                <label for="message">Message</label>
+                <textarea
+                  id="message"
+                  name="message"
+                  rows="5"
+                  placeholder="Tell us how we can help…"
+                  required
+                ></textarea>
+              </div>
+
+            </div><!-- /form-grid -->
+
+            <button type="submit" class="btn btn--primary">
+              Send Message
+              <span class="btn__arrow" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 12h14M13 6l6 6-6 6"/>
+                </svg>
+              </span>
+            </button>
+          </form>
+        </div>
+
+        <!-- Success state — shown after form submission -->
+        <div class="form-success" id="formSuccess" aria-live="polite">
+          <div class="form-success__icon">✅</div>
+          <h3 class="form-success__title">Message Sent!</h3>
+          <p class="form-success__text">
+            Thank you for reaching out to NaCRRI. Our team will be in touch shortly.
+          </p>
+        </div>
+
+      </div><!-- /form-card -->
+    </section>
+
+    <!-- LOCATION BAND -->
+    <div class="location-band reveal" role="complementary" aria-label="Location information">
+      <div class="loc-item">
+        <div class="loc-item__icon">🌿</div>
+        <p class="loc-item__label">Main Campus</p>
+        <p class="loc-item__value">Namulonge, Uganda</p>
+      </div>
+      <div class="loc-item">
+        <div class="loc-item__icon">🏛️</div>
+        <p class="loc-item__label">Headquarters</p>
+        <p class="loc-item__value">Entebbe, Uganda</p>
+      </div>
+      <div class="loc-item">
+        <div class="loc-item__icon">🕐</div>
+        <p class="loc-item__label">Office Hours</p>
+        <p class="loc-item__value">Mon–Fri · 8AM–5PM</p>
+      </div>
+      <div class="loc-item">
+        <div class="loc-item__icon">🏢</div>
+        <p class="loc-item__label">Under</p>
+        <p class="loc-item__value">NARO Uganda</p>
+      </div>
+    </div>
+
+  </main>
+
+  <footer>
+    <span class="footer__brand">NaCRRI Uganda</span>
+    <ul class="footer__links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <span>© 2025 NaCRRI · Under NARO, Uganda</span>
+  </footer>
+
+  <!--
+    JAVASCRIPT — Real Formspree submission using the Fetch API
+    fetch() sends data to Formspree's server in the background
+    without ever reloading the page (this is called an AJAX request)
+  -->
+  <script>
+    const form        = document.getElementById('contactForm');
+    const formContent = document.getElementById('form-content');
+    const formSuccess = document.getElementById('formSuccess');
+    const submitBtn   = form.querySelector('button[type="submit"]');
+
+    form.addEventListener('submit', async function(event) {
+      // 1. Stop the browser from doing a normal page-reload submit
+      event.preventDefault();
+
+      // 2. Show a loading state on the button so the user knows it's working
+      submitBtn.textContent = 'Sending…';
+      submitBtn.disabled = true;
+
+      try {
+        // 3. fetch() sends the form data to Formspree as a POST request
+        //    FormData automatically collects all the input values
+        const response = await fetch('https://formspree.io/f/maqavzly', {
+          method: 'POST',
+          body: new FormData(form),
+          headers: {
+            'Accept': 'application/json'  // tells Formspree to reply in JSON
+          }
+        });
+
+        // 4. Check if Formspree accepted it (HTTP 200 OK)
+        if (response.ok) {
+          // Success — fade out the form, show the thank-you panel
+          formContent.style.transition = 'opacity 0.3s ease';
+          formContent.style.opacity = '0';
+          setTimeout(() => {
+            formContent.style.display = 'none';
+            formSuccess.classList.add('visible');
+          }, 300);
+        } else {
+          // Formspree returned an error — parse and show it
+          const data = await response.json();
+          const msg = data.errors
+            ? data.errors.map(e => e.message).join(', ')
+            : 'Something went wrong. Please try again.';
+          alert('Error: ' + msg);
+          submitBtn.textContent = 'Send Message →';
+          submitBtn.disabled = false;
+        }
+
+      } catch (networkError) {
+        // 5. Handle no internet / network failure gracefully
+        alert('Network error — please check your connection and try again.');
+        submitBtn.textContent = 'Send Message →';
+        submitBtn.disabled = false;
+      }
+    });
+
+    // Scroll reveal observer
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('revealed');
+          revealObserver.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal,.reveal-left,.reveal-right').forEach(el => revealObserver.observe(el));
+  </script>
+
+</body>
+</html>
